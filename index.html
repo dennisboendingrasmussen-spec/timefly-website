@@ -39,9 +39,18 @@ section.synlig,.hero.synlig,.kort.synlig{opacity:1;transform:none}
 .to img,.bred img,.hero{transition:transform .45s ease,box-shadow .45s ease,opacity .8s ease}
 .to img:hover,.bred img:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}section,.hero,.kort{opacity:1;transform:none;transition:none}}
-</style></head><body><main>
+
+/* Menu */
+.menu{position:fixed;top:20px;right:20px;z-index:10}
+.menu-knap{width:54px;height:54px;border:0;border-radius:16px;background:var(--sort);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.menu-knap span{display:block;width:24px;height:3px;border-radius:2px;background:var(--creme)}
+.menu-indhold{display:none;position:absolute;top:66px;right:0;min-width:240px;background:var(--sort);border-radius:20px;padding:12px;box-shadow:0 24px 54px rgba(0,0,0,.45)}
+.menu.aaben .menu-indhold{display:block}
+.menu-indhold a{display:block;padding:13px 16px;border-radius:12px;color:var(--creme);text-decoration:none;font-size:18px;font-weight:600}
+.menu-indhold a:hover{background:rgba(255,248,236,.1)}
+</style></head><body><nav class="menu"><button class="menu-knap" aria-label="Menu"><span></span><span></span><span></span></button><div class="menu-indhold"><a href="support.html">Support</a><a href="privatliv.html">Privatlivspolitik</a><a href="index-en.html">English</a><a href="mailto:mail@timeflyapp.dk">mail@timeflyapp.dk</a></div></nav><main>
 <div class="top"><h1>TimeFly</h1><img src="billeder/logo.png" alt="TimeFly-logo"></div>
-<p class="under">Overblik over opgaverne — med tidsstyring på. Så børn kan bruge energien på at lære og lege i stedet for at holde styr på dagen.</p>
+<p class="under">Tidsstyring, der skaber overblik over opgaverne for både store og små. På den måde kan energien bruges på det, der er vigtigt — leg og læring.</p>
 <img class="hero" src="billeder/nu-zoom.jpg" alt="NU-visningen i TimeFly, zoomet ind: Gennemgang med 10 minutter tilbage">
 
 <section class="to">
@@ -127,9 +136,14 @@ section.synlig,.hero.synlig,.kort.synlig{opacity:1;transform:none}
 </div>
 </section>
 
-<footer><p>TimeFly udgives af Bilskirner.</p><p><a href="index-en.html">English</a> · <a href="support.html">Support</a> · <a href="privatliv.html">Privatlivspolitik</a> · <a href="mailto:mail@timeflyapp.dk">mail@timeflyapp.dk</a></p></footer>
+<footer><p>TimeFly udgives af Bilskirner.</p></footer>
 </main><script>
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('synlig');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('section,.hero,.kort').forEach(el=>io.observe(el));
+
+const menu=document.querySelector('.menu');
+menu.querySelector('.menu-knap').addEventListener('click',e=>{e.stopPropagation();menu.classList.toggle('aaben')});
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('aaben')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('aaben')});
 </script>
 </body></html>
